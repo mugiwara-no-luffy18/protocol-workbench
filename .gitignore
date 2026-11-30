@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.output/
+.vercel/
+.tanstack/
+.nitro/
+.grok/
+.pages-staging/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/
+.vite/
