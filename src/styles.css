@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e1216;
+  --color-surface: #161c22;
+  --color-elevated: #1e262e;
+  --color-fg: #e8eef3;
+  --color-muted: #b7c2cb;
+  --color-subtle: #8e9ba6;
+  --color-border: #2c3842;
+  --color-accent: #d5dde4;
+  --color-accent-fg: #12171c;
+  --color-ok: #9dccb4;
+  --color-warn: #e0c090;
+  --color-err: #e7a59e;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-lg: 0.5rem;
+  --radius-3xl: 1.5rem;
+}
+
+:root {
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    line-height: 1.5;
+    min-height: 100dvh;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #2c3842;
+    color: var(--color-fg);
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .press {
+    transition:
+      transform var(--motion-quick) var(--ease-smooth-out),
+      background-color var(--motion-quick) var(--ease-smooth-out),
+      color var(--motion-quick) var(--ease-smooth-out),
+      border-color var(--motion-quick) var(--ease-smooth-out),
+      opacity var(--motion-quick) var(--ease-smooth-out);
+  }
+
+  .press:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .mark-warn {
+    box-shadow: inset 2px 0 0 var(--color-warn);
+  }
+
+  .mark-err {
+    box-shadow: inset 2px 0 0 var(--color-err);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .press:active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
